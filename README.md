@@ -1,7 +1,7 @@
 # agent-lint
 
 [![CI](https://github.com/WALID1618Y/agent-lint/actions/workflows/ci.yml/badge.svg)](https://github.com/WALID1618Y/agent-lint/actions/workflows/ci.yml)
-[![npm version](https://img.shields.io/npm/v/agent-lint)](https://www.npmjs.com/package/agent-lint)
+[![npm version](https://img.shields.io/npm/v/agent-spec-lint)](https://www.npmjs.com/package/agent-spec-lint)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 
@@ -10,7 +10,7 @@ Zero-dependency security & prompt-injection scanner for **AI agent instructions*
 ## Quick Start
 
 ```bash
-npx agent-lint scan .
+npx agent-spec-lint scan .
 ```
 
 Example output:
@@ -41,7 +41,7 @@ agent-lint — scanned 4 file(s), found 2 issue(s)
 
 ```yaml
 - name: Scan AI agent configs & MCP definitions
-  run: npx --yes agent-lint scan . --format sarif > agent-lint.sarif
+  run: npx --yes agent-spec-lint scan . --format sarif > agent-lint.sarif
 
 - uses: github/codeql-action/upload-sarif@v3
   if: always()

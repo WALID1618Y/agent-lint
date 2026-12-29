@@ -1,5 +1,5 @@
 {
-  "name": "agent-lint",
+  "name": "agent-spec-lint",
   "version": "0.1.0",
   "description": "Zero-dependency security & prompt-injection scanner for AI agent instructions, SKILL.md, MCP configs, and npm lifecycle scripts with SARIF and GitHub Actions output.",
   "keywords": [
@@ -34,7 +34,7 @@
     }
   },
   "bin": {
-    "agent-lint": "dist/cli.js"
+    "agent-spec-lint": "dist/cli.js"
   },
   "files": [
     "dist",
