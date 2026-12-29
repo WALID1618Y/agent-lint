@@ -1,0 +1,58 @@
+{
+  "name": "agent-lint",
+  "version": "0.1.0",
+  "description": "Zero-dependency security & prompt-injection scanner for AI agent instructions, SKILL.md, MCP configs, and npm lifecycle scripts with SARIF and GitHub Actions output.",
+  "keywords": [
+    "ai-agents",
+    "security",
+    "mcp",
+    "prompt-injection",
+    "sarif",
+    "lint",
+    "skill",
+    "cli",
+    "ci",
+    "devsecops"
+  ],
+  "homepage": "https://github.com/WALID1618Y/agent-lint#readme",
+  "bugs": {
+    "url": "https://github.com/WALID1618Y/agent-lint/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WALID1618Y/agent-lint.git"
+  },
+  "license": "MIT",
+  "author": "WALID1618Y",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "agent-lint": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.tmp-test', { recursive: true, force: true }); })\"",
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.test.json --noEmit",
+    "test": "tsc -p tsconfig.json && tsc -p tsconfig.test.json && node --test .tmp-test/test/rules.test.js .tmp-test/test/scanner.test.js .tmp-test/test/cli.test.js",
+    "prepublishOnly": "npm run clean && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3"
+  }
+}
